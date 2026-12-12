@@ -17,11 +17,11 @@ export const api = createApi({
   }),
   tagTypes: ["Class"],
   endpoints: (builder) => ({
-    // GET /classes o GET /classes?activity:contains=yoga
+    // GET /classes o GET /classes?activity=yoga (mi API filtra con ?activity=)
     // <lo que devuelve, lo que recibe>: devuelve un array de clases, recibe el texto a buscar
     getClasses: builder.query<GymClass[], string>({
       query: (activity) =>
-        activity ? `/classes?activity:contains=${encodeURIComponent(activity)}` : "/classes",
+        activity ? `/classes?activity=${encodeURIComponent(activity)}` : "/classes",
       providesTags: ["Class"],
     }),
 
@@ -31,20 +31,15 @@ export const api = createApi({
       providesTags: ["Class"],
     }),
 
-    // ¿Quién soy? Recibe el token. Con tu API será: query: () => "/auth/me"
-    // json-server no tiene /me: sacamos el id del token falso ("token-fake-1" -> "1")
+    // ¿Quién soy? GET /auth/me con la cabecera Authorization (prepareHeaders).
+    // Recibe el token solo para que la caché sea distinta para cada sesión
     getMe: builder.query<User, string>({
-      query: (token) => `/users/${token.replace("token-fake-", "")}`,
-      // json-server devuelve también la contraseña: la quitamos
-      transformResponse: (response: User & { password: string }) => {
-        const { password: _password, ...user } = response;
-        return user;
-      },
+      query: () => "/auth/me",
     }),
 
-    // POST /users. json-server guarda lo que le mandes: el rol lo ponemos nosotros
+    // POST /auth/register. El rol lo decide la API (siempre member): no se envía
     register: builder.mutation<User, { email: string; password: string }>({
-      query: (body) => ({ url: "/users", method: "POST", body: { ...body, role: "member" } }),
+      query: (body) => ({ url: "/auth/register", method: "POST", body }),
     }),
 
     // POST /classes (solo staff)
@@ -54,7 +49,7 @@ export const api = createApi({
     }),
 
     // DELETE /classes/:id (solo staff)
-    deleteClass: builder.mutation<GymClass, string>({
+    deleteClass: builder.mutation<GymClass, number>({
       query: (id) => ({ url: `/classes/${id}`, method: "DELETE" }),
       invalidatesTags: ["Class"],
     }),
