@@ -1,32 +1,46 @@
-# React + TypeScript + Vite
+# FitVal web
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Web del gimnasio **FitVal** hecha con React + TypeScript (Vite): los socios ven los planes y el horario de clases, y el personal crea y borra clases.
 
-Currently, two official plugins are available:
+Tecnologías: React 19, React Router, Redux Toolkit + RTK Query, React Hook Form + Zod, CSS Modules, Vitest + Testing Library.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Cómo arrancarla
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+cp .env.example .env   # VITE_API_URL=http://localhost:3001
+npm run api            # json-server con db.json en el puerto 3001 (otra terminal)
+npm run dev            # la web en http://localhost:5173
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Otros comandos:
+
+```bash
+npm run lint      # oxlint
+npm run build     # tipos + build de producción
+npx vitest run    # tests
+```
+
+Si `db.json` se llena de pruebas, cópiale encima `db.initial.json`.
+
+Usuarios de prueba (json-server): `staff@fitval.es` / `staff1234` (staff) y `lucia@gym.com` / `lucia1234` (socia).
+
+## Capturas
+
+### Planes
+![Planes](docs/01_planes.png)
+
+### Horario con `yoga`
+![Horario con yoga](docs/03_clases_filtro.png)
+
+### Detalle de una clase
+![Detalle](docs/04_detalle.png)
+
+### Login
+![Login](docs/05_login.png)
+
+### Registro
+![Registro](docs/07_registro.png)
+
+### Panel del personal
+![Panel](docs/09_panel.png)
